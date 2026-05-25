@@ -1,0 +1,17 @@
+- name: Installed Nginx and PHP
+  hosts: web
+  become: yes
+  tasks:
+    - name: Installed Nginx
+      apt:
+        name: nginx
+        state: present
+    - name: Installed PHP
+      apt:
+        name: php
+        state: present
+    - name: Starting and unmounting Nginx
+      systemd:
+        name: nginx
+        state: started
+        enabled: yes
